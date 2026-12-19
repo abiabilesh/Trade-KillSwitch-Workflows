@@ -1,0 +1,11 @@
+# Add both founders' GitHub usernames before requiring a code-owner review.
+# Example:
+# /.claude/            @founder-one @founder-two
+
+/.github/
+/.claude/
+/.cursor/hooks/
+/.cursor/hooks.json
+/scripts/check.sh
+/REVIEW.md
+/product/PRODUCT.md

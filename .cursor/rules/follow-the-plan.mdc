@@ -1,0 +1,10 @@
+---
+description: Follow the Trade Kill Switch product plan
+alwaysApply: true
+---
+
+# Follow the plan
+
+Read `AGENTS.md` and `product/PRODUCT.md` before planning or building.
+
+Build only what the product plan includes. If a request is outside that plan, gather the requirement or change the plan first.

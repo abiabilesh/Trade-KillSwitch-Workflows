@@ -1,0 +1,13 @@
+# Software workflows
+
+These are the repeatable steps for building the product. Read the matching file before starting that kind of work.
+
+| File | Use when |
+| --- | --- |
+| [01-gather-requirements.md](01-gather-requirements.md) | A need is unclear, or a founder asks for something new |
+| [02-plan-a-slice.md](02-plan-a-slice.md) | The next piece of work is ready to plan |
+| [03-build-a-slice.md](03-build-a-slice.md) | A plan is accepted and coding can start |
+| [04-check-done.md](04-check-done.md) | Work looks finished and must be proved |
+| [05-change-the-plan.md](05-change-the-plan.md) | A founder wants to change `product/PRODUCT.md` |
+
+Write down what the agent cannot see. Give the work a check that can fail. Put irreversible actions behind a deny rule, a hook, or a founder.
