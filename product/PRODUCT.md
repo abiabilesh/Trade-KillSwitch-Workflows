@@ -28,7 +28,7 @@ The first market is the United States. The first instruments are US stocks and o
 
 ## First product
 
-The first product is the core loop, proved on a practice or mock account, then run on a small live account for the founders and 2 or 3 traders.
+The first product is the core loop. Prove it on a founder’s Webull paper account. If paper cannot show cancel and close, or paper is not available, use a small live Webull account that belongs to that founder. After those founder checks work, ask Webull for Connect. Other traders wait until Connect is approved. If Webull says no, both founders choose another broker or connection provider and update this plan.
 
 The loop:
 
@@ -41,7 +41,20 @@ The loop:
 7. The trader can see what happened, including broker order ids.
 8. A company admin can see those users and help when something goes wrong.
 
-Practice comes first. Live money comes after the loop works, and after the live gates below.
+Paper trading comes first. A founder live close comes after the founder live gates below. Other traders wait until Connect, or another approved broker path, is in place.
+
+## Broker access order
+
+Use this order. Do not skip ahead. Start with a founder’s Webull paper account.
+
+1. A founder’s Webull paper account. PaperTrade keys are personal. Keep them on that founder’s own computer. They cover that founder’s account only. Other traders cannot connect through them. This shows that a tripped rule cancels waiting orders, closes open positions, and tells the trader, using Webull’s practice trades.
+2. If the paper account cannot show that cancel and close, or paper is not available, use a small live Webull account that belongs to that founder. Still personal keys, still on that founder’s computer. A founder must ask before any live order. Other traders stay off this path.
+3. After those founder checks work, ask Webull about Connect and apply. Connect is the login other traders use: they sign in on Webull’s page and grant access. Personal keys cannot do that login. Webull asks for a company name and a redirect URL. Approval is not guaranteed.
+4. If Webull says no, try other brokers or connection providers. Schwab and tastytrade are candidates, not commitments. Those platforms also review a hosted app before other traders can connect. Both founders choose the new first broker, then this plan is updated.
+
+Do not form a company just to run the paper or founder live checks. Form it before charging people, or sooner if Webull asks for company papers during review.
+
+Do not put a founder’s personal broker keys on the hosted product. Do not collect a customer’s personal broker API secret.
 
 ## Rules for the first product
 
@@ -98,9 +111,15 @@ These stay forbidden. Closing positions and sending a notice do not make them tr
 
 ## Live gates
 
-Before a live close:
+Before a founder live close on that founder’s own Webull account:
 
-- Practice or mock loop has worked.
+- The founder paper-account loop has been tried. If paper cannot show cancel and close, or paper is not available, a founder live check may go ahead.
+- A founder has asked for the live order.
+- The personal keys stay on that founder’s computer.
+
+Before a live close for any other trader:
+
+- The founder paper loop has worked, or the founder live loop has worked if paper could not prove cancel and close.
 - The broker's official third-party access is approved. For Webull, that path is Connect. Approval is not guaranteed.
 - The trader has signed a limited trading authorization.
 - A lawyer has reviewed the product before anyone is charged.
@@ -133,7 +152,7 @@ Desktop apps may come later. They are not required for the first product.
 
 ## Later, not in the first product
 
-- Extra brokers, after the first broker loop works
+- Extra brokers, after the first broker loop works. A denied Connect review is different: then both founders may choose a new first broker before other traders go live.
 - Other countries, after the US product works
 - Android and iOS apps, after the website loop works
 - Cellular text and desktop apps
@@ -146,8 +165,9 @@ Webull is the first broker. More platforms can follow. The website names a broke
 
 - Two founders, deciding product questions together
 - This product plan, accepted by both founders
-- A practice or mock broker path for the first build
-- Webull Connect application, started early because approval is not guaranteed
+- A founder Webull paper account, with personal keys kept on that founder’s computer
+- A small live Webull account that belongs to a founder, if paper cannot show cancel and close, or paper is not available
+- After those founder checks, a Webull Connect request. Approval is not guaranteed
 - A lawyer, before charging or treating live closes as a sold product
 - 2 or 3 traders willing to try the live first product
 - Company admin access for the founders

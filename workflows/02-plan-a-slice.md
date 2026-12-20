@@ -10,7 +10,7 @@ Use this before coding a new piece of the product.
 4. Write the plan:
    - What the trader or admin can do when it is done
    - What is out of this slice
-   - Practice or mock only, unless a founder asked for live
+   - Founder Webull paper account only, unless a founder asked for live
    - The check that will prove it works
 5. Before any product code changes, write the acceptance checks for that slice. Keep the set small. Test the flow a person would use. Include one case that could look fine and still be wrong.
 6. Show which checks fail today and why, then stop so a founder can review them.

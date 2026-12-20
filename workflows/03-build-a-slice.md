@@ -6,7 +6,7 @@ Use this after a slice plan and its checks are accepted.
 
 1. Build only the accepted slice.
 2. Keep the website for showing state and collecting choices. Rule decisions, cancels, and closes live on the server.
-3. Use a practice or mock broker unless a founder asked for live.
+3. Use a founder’s Webull paper account unless a founder asked for live. A founder live check uses that founder’s own account. Other traders wait for Connect, or another approved broker path.
 4. Do not edit the accepted checks to make the work pass. If a check looks wrong, stop and tell a founder.
 5. Do not read secrets into the chat.
 6. Do not commit, push, deploy, send a live order, or charge a card unless a founder asks.

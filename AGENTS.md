@@ -2,7 +2,7 @@
 
 This repository is the operating manual. Agents working in `Trade-KillSwitch-FE` or `Trade-KillSwitch-BE` must read this repo before any other work. Product decisions are not in application code yet, so read `product/PRODUCT.md` before planning or building.
 
-The website comes first. Prove the loop on a practice or mock account before live money, because a live close moves a real position.
+The website comes first. Prove the loop on a founder’s Webull paper account. If paper cannot show cancel and close, use a small live account that belongs to that founder. Ask Webull for Connect only after those founder checks work. Other traders wait for Connect. If Webull says no, both founders choose another broker. A live close moves a real position.
 
 Work is done only when `scripts/check.sh` passes, the slice check has been run, and the evidence was shown.
 

@@ -19,6 +19,9 @@ need process/HOW-WE-WORK.md
 need workflows/README.md
 need workflows/02-plan-a-slice.md
 need workflows/04-check-done.md
+need workflows/06-check-push.md
+need .cursor/skills/check-push/SKILL.md
+need .claude/skills/check-push/SKILL.md
 need scripts/check.sh
 need .claude/settings.json
 need .claude/hooks/on-stop.sh

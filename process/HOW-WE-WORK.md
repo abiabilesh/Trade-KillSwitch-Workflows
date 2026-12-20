@@ -43,6 +43,7 @@ Use the matching file in `workflows/`:
 - Build the slice: `workflows/03-build-a-slice.md`
 - Check that it is done: `workflows/04-check-done.md`
 - Change the plan: `workflows/05-change-the-plan.md`
+- Check and push: `workflows/06-check-push.md`
 
 A slice is a small piece a trader or admin can actually use.
 

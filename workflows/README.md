@@ -9,5 +9,6 @@ These are the repeatable steps for building the product. Read the matching file 
 | [03-build-a-slice.md](03-build-a-slice.md) | A plan is accepted and coding can start |
 | [04-check-done.md](04-check-done.md) | Work looks finished and must be proved |
 | [05-change-the-plan.md](05-change-the-plan.md) | A founder wants to change `product/PRODUCT.md` |
+| [06-check-push.md](06-check-push.md) | A founder asks to run the needed checks and push commits |
 
 Write down what the agent cannot see. Give the work a check that can fail. Put irreversible actions behind a deny rule, a hook, or a founder.
