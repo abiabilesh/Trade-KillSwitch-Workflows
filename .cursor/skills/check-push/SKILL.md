@@ -7,4 +7,4 @@ description: Run the needed Trade Kill Switch checks, then commit and push the a
 
 Follow `workflows/06-check-push.md`.
 
-Run the checks in every affected repo. Commit and push only if a founder asked. Show the actual check output, commit result, and push result.
+Run the checks in every affected repo, including locked checks of finished slices. Commit and push only if a founder asked. Show the actual check output, commit result, and push result.

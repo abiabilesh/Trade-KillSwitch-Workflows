@@ -5,6 +5,6 @@ alwaysApply: true
 
 # Check done
 
-Follow `workflows/04-check-done.md` before calling work finished.
+Follow `workflows/04-check-done.md` before calling work finished. Run the locked checks of finished slices.
 
-Show the actual check output.
+Show the actual check output. Do not edit a locked check so the current work can pass.

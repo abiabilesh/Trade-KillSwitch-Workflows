@@ -12,11 +12,12 @@ Use this before coding a new piece of the product.
    - What is out of this slice
    - Founder Webull paper account only, unless a founder asked for live
    - The check that will prove it works
-5. Before any product code changes, write the acceptance checks for that slice. Keep the set small. Test the flow a person would use. Include one case that could look fine and still be wrong.
+5. Before any product code changes, write the acceptance checks for that slice. Keep the set small. Test the flow a person would use. Include one case that could look fine and still be wrong. For a trip: waiting orders cancelled, open positions closed, trader notified.
 6. Show which checks fail today and why, then stop so a founder can review them.
 7. After a founder accepts the checks, they become the finish line for the slice. Do not weaken them later to make the work pass.
-8. If the slice touches money, broker orders, secrets, or a customer promise, wait for both founders to accept the plan.
-9. Then use `03-build-a-slice.md`.
+8. New checks add to the locked suite. They do not replace locked checks of finished slices.
+9. If the slice touches money, broker orders, secrets, or a customer promise, wait for both founders to accept the plan.
+10. If the build later drifts from this plan, go back to the plan. Then use `03-build-a-slice.md`.
 
 ## Done when
 

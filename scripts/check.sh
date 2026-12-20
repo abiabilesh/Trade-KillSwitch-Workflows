@@ -20,8 +20,11 @@ need workflows/README.md
 need workflows/02-plan-a-slice.md
 need workflows/04-check-done.md
 need workflows/06-check-push.md
+need workflows/07-lock-checks.md
 need .cursor/skills/check-push/SKILL.md
 need .claude/skills/check-push/SKILL.md
+need .cursor/skills/lock-checks/SKILL.md
+need .claude/skills/lock-checks/SKILL.md
 need scripts/check.sh
 need .claude/settings.json
 need .claude/hooks/on-stop.sh

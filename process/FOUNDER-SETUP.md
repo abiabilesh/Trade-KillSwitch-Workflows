@@ -48,6 +48,8 @@ When the website or server first gets a real stack:
 
 1. Write the acceptance checks before the code.
 2. Review those checks, then commit them.
-3. Update `scripts/check.sh` in that repo with the real test, lint, and build commands.
-4. Rewrite `.claude/skills/verify/SKILL.md` and `.cursor/skills/verify/SKILL.md` with the commands that start the app.
-5. Leave merge, deploy, live orders, and charges to a founder.
+3. After the slice is accepted as done, lock those checks. Later work must still pass them.
+4. Update `scripts/check.sh` in that repo with the real test, lint, and build commands.
+5. Rewrite `.claude/skills/verify/SKILL.md` and `.cursor/skills/verify/SKILL.md` with the commands that start the app.
+6. When a tests folder exists, add a deny rule that stops the agent from editing those checks during build and proof.
+7. Leave merge, deploy, live orders, and charges to a founder.
