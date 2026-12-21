@@ -10,6 +10,8 @@ A profitable software product that helps traders keep the personal limits they s
 
 The first sale is a hosted website. A trader links a brokerage account, sets rules, and arms a session. After a rule trips, the service cancels waiting orders and closes open positions, then tells the trader right away. The trader keeps using the broker's own app.
 
+After the trader arms the session, the service keeps watching in the background. The website does not need to stay open.
+
 The product is planned for website, Android, and iOS. The website comes first.
 
 ## The problem
@@ -24,7 +26,7 @@ This product exists to stop that. When the trader's own rule trips, the service 
 
 The first users are the founders, then 2 or 3 other traders. Those other traders are not identified yet. Finding them is part of the work.
 
-The first market is the United States. The first instruments are US stocks and options. Other countries are later.
+The first market is the United States. The first instruments are US stocks and options. Other countries, other stocks, and crypto are later.
 
 ## First product
 
@@ -35,9 +37,9 @@ The loop:
 1. A trader signs in.
 2. The trader sets personal rules.
 3. The trader arms the session. The rules freeze.
-4. The service watches the account.
+4. The service watches the account in the background. The website does not need to stay open.
 5. After a rule trips, waiting orders are cancelled and open positions are closed.
-6. The trader is told right away that the service closed the account risk.
+6. The trader is told right away that the service closed the account risk. Email is used if the website is closed.
 7. The trader can see what happened, including broker order ids.
 8. A company admin can see those users and help when something goes wrong.
 
@@ -140,6 +142,8 @@ The notice should use the best channel that can reach them:
 
 The first product sends the website notice and email. Other channels follow as those apps exist.
 
+The website notice can reach a trader who still has the dashboard open. Email is required because the website may be closed while the service is watching.
+
 ## Front ends
 
 The product is planned for:
@@ -150,16 +154,35 @@ The product is planned for:
 
 Desktop apps may come later. They are not required for the first product.
 
+A small founder console may be used to try the backend loop. It is not the customer website.
+
+## Who builds what
+
+One founder owns the backend. The other founder owns the website. The backend decides rules, cancels, and closes. The website shows state and collects choices.
+
+## Stack
+
+The backend API is FastAPI.
+
+The rest of the application stack is still open: database, watcher process, website stack, and host. A later session should not treat a suggestion as chosen until both founders agree.
+
+Design the backend so a later broker, country, or instrument can be added without rewriting the core loop. Keep records of arms, trips, cancels, and closes so later stats can read them.
+
 ## Later, not in the first product
 
 - Extra brokers, after the first broker loop works. A denied Connect review is different: then both founders may choose a new first broker before other traders go live.
 - Other countries, after the US product works
+- Other stocks, and crypto, after the first US stocks and options loop works
+- Trade review, stats, and journal features like TradeZella, after the first loop works
 - Android and iOS apps, after the website loop works
 - Cellular text and desktop apps
 - Public signup at scale
-- A large server fleet
+- Support for a very large user count
+- Extra servers, a job cluster, and recovery after a server or internet outage
 
-Webull is the first broker. More platforms can follow. The website names a broker or a country only after it is supported.
+Webull is the first broker. More platforms can follow. The website names a broker, a country, or an instrument only after it is supported.
+
+The later product should be able to keep watching if a server restarts, and it should record a failed broker call if the internet or the broker is down. Do not claim that protection never has a gap. A job cluster is later work, when one watcher is no longer enough.
 
 ## Prerequisites
 
@@ -175,7 +198,7 @@ Webull is the first broker. More platforms can follow. The website names a broke
 ## Open decisions
 
 - Public product name
-- Application stack
+- Website stack, and the remaining backend pieces other than FastAPI
 - Price
 - The 2 or 3 design-partner traders
 - Whether a company admin may cancel a rule freeze, and under what consent and audit
