@@ -164,9 +164,11 @@ One founder owns the backend. The other founder owns the website. The backend de
 
 The backend API is FastAPI.
 
-The rest of the application stack is still open: database, watcher process, website stack, and host. A later session should not treat a suggestion as chosen until both founders agree.
+The backend also uses Python 3.13, uv, SQLAlchemy, Alembic, and pytest. The website and the founder console call this same API.
 
-Design the backend so a later broker, country, or instrument can be added without rewriting the core loop. Keep records of arms, trips, cancels, and closes so later stats can read them.
+The first local backend may store data in SQLite through SQLAlchemy, because this founder computer does not yet have Postgres. The hosted product should move that same data layer to Postgres. The website stack, host, and watcher process are still open.
+
+Design the backend so a later broker, country, or instrument can be added without rewriting the core loop. Keep records of arms, trips, cancels, closes, and the trader's fills so later stats and the trade calendar can read them.
 
 ## Later, not in the first product
 
@@ -174,6 +176,7 @@ Design the backend so a later broker, country, or instrument can be added withou
 - Other countries, after the US product works
 - Other stocks, and crypto, after the first US stocks and options loop works
 - Trade review, stats, and journal features like TradeZella, after the first loop works
+- A trade calendar, after the first loop works. Map the trader's trades to each date. Show that day's result, win rate, trade count, and the trades for that day. Use TradeZella's calendar as a reference. Design this for this product. Do not copy TradeZella as-is.
 - Android and iOS apps, after the website loop works
 - Cellular text and desktop apps
 - Public signup at scale
@@ -198,7 +201,7 @@ The later product should be able to keep watching if a server restarts, and it s
 ## Open decisions
 
 - Public product name
-- Website stack, and the remaining backend pieces other than FastAPI
+- Website stack, host, and watcher process
 - Price
 - The 2 or 3 design-partner traders
 - Whether a company admin may cancel a rule freeze, and under what consent and audit
@@ -207,3 +210,4 @@ The later product should be able to keep watching if a server restarts, and it s
 - Which countries come after the United States
 - Whether the first product also sends a cellular text, or waits until email and the website notice work
 - When Android and iOS start, after the website loop works
+- Exact stats on the later trade calendar, and whether a day opens to each trade on that date
