@@ -14,4 +14,6 @@ Do not read secrets, including `.env` files. A key in the chat cannot be taken b
 
 Read `product/PRODUCT.md` and the one workflow this step needs. Do not paste full transcripts or previous chats.
 
+If a conversation changes the design, follow `workflows/08-record-design-change.md`. Ask a founder to review the draft before editing `product/PRODUCT.md`.
+
 If the repository surprises you, tell a founder. That is how a missing line in the plan gets found.

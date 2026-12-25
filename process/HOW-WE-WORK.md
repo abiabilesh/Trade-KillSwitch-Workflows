@@ -53,6 +53,7 @@ Use the matching file in `workflows/`:
 - Change the plan: `workflows/05-change-the-plan.md`
 - Check and push: `workflows/06-check-push.md`
 - Lock checks and keep them passing: `workflows/07-lock-checks.md`
+- Record a design change from a conversation: `workflows/08-record-design-change.md`
 
 A prompt is not a lock. Commands that cannot be undone are blocked by deny rules and hooks. Checks that have to run are in `scripts/check.sh`.
 
