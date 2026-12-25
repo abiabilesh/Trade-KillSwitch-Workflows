@@ -34,7 +34,7 @@ The first product is the core loop. Prove it on a founder’s Webull paper accou
 
 The loop:
 
-1. A trader signs in.
+1. A trader signs in. Email must be verified before the trader can arm.
 2. The trader sets personal rules.
 3. The trader arms the session. The rules freeze.
 4. The service watches the account in the background. The website does not need to stay open.
@@ -75,8 +75,11 @@ Position size means a cap on how much money is at stake in an open position, inc
 ## What the first product must include as SaaS
 
 - Sign up and sign in
+- Email verification before a trader can arm
 - Customer account
 - Company admin account
+- Multiple roles. One role may only cancel auto-close, and nothing else
+- A record of any undo of protection, including an undo by a founder
 - The core loop
 - A record of cancels and closes
 - An immediate notice to the trader after a close
@@ -166,6 +169,8 @@ The backend API is FastAPI.
 
 The backend also uses Python 3.13, uv, SQLAlchemy, Alembic, and pytest. The website and the founder console call this same API.
 
+Change the database schema with Alembic migrations, so tables and columns can be upgraded without rebuilding the data layer from scratch.
+
 The first local backend may store data in SQLite through SQLAlchemy, because this founder computer does not yet have Postgres. The hosted product should move that same data layer to Postgres. The website stack, host, and watcher process are still open.
 
 Design the backend so a later broker, country, or instrument can be added without rewriting the core loop. Keep records of arms, trips, cancels, closes, and the trader's fills so later stats and the trade calendar can read them.
@@ -204,7 +209,11 @@ The later product should be able to keep watching if a server restarts, and it s
 - Website stack, host, and watcher process
 - Price
 - The 2 or 3 design-partner traders
-- Whether a company admin may cancel a rule freeze, and under what consent and audit
+- Trader consent before the cancel-auto-close role undoes protection
+- Exact list of roles beyond the cancel-auto-close role
+- Whether Google and Apple sign-in wait until after the core loop
+- Whether admin sign-in needs a second factor before outside traders
+- Whether phone-text sign-in stays out of the first product
 - Exact behavior of each of the five rules
 - Which brokers come after Webull
 - Which countries come after the United States
