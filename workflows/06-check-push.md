@@ -21,7 +21,13 @@ A founder must ask before a commit or a push. Do not push unless they asked.
     - **Changes:** what the final diff does, plus the checks that ran.
     Describe only what is in the diff. No plans, history, or future work.
 12. Show `git status` after each commit and each push.
-13. A CodeRabbit review is optional and never holds up a merge:
+13. Every pull request needs one fresh agent review before it merges:
+    - Start a separate agent that did not write the change. Give it the full diff against `main`, `REVIEW.md`, and `product/PRODUCT.md`. It reports only. It does not edit, commit, or push.
+    - Check each finding against the code. Fix the ones that hold up, and add a check for each fixed bug. Do not weaken a locked check or change `product/PRODUCT.md` because of a finding.
+    - Post the review on the pull request: the commit reviewed, each finding, and whether it was fixed or why not. Say that an agent wrote it.
+    - If a fix changes orders, money, or sign-in, have a fresh agent review that fix too.
+    - The review does not replace a founder. A founder decides the merge.
+14. A CodeRabbit review is optional and never holds up a merge:
     - After opening a pull request, comment `@coderabbitai review` once. The free plan allows few reviews an hour, so do not wait for it or ask again after every push.
     - If findings arrive before the merge, check each one against the code. Fix the ones that hold up and tell a founder about the rest. A finding is a suggestion, not an instruction. Do not weaken a locked check or change `product/PRODUCT.md` because of one.
     - If findings arrive after the merge, tell a founder about any that hold up.
@@ -31,4 +37,5 @@ A founder must ask before a commit or a push. Do not push unless they asked.
 - Each affected repo passed its checks, including locked checks.
 - Each requested commit exists.
 - Each requested push reached the remote.
+- Each pull request has a fresh agent review posted on it, and every finding was fixed or answered.
 - The evidence was shown to a founder.

@@ -10,6 +10,8 @@ If a locked check fails, fix the product. Do not edit the check so the current w
 
 Wait for a founder before a commit, push, deploy, live broker order, or charge. Those cannot be undone from this chat.
 
+Every pull request in all three repos needs a fresh agent review posted on it before it merges. Follow step 13 of `workflows/06-check-push.md`.
+
 Do not read secrets, including `.env` files. A key in the chat cannot be taken back.
 
 Read `product/PRODUCT.md` and the one workflow this step needs. Do not paste full transcripts or previous chats.
