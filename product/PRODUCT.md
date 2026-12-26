@@ -34,7 +34,7 @@ The first product is the core loop. Prove it on a founder’s Webull paper accou
 
 The loop:
 
-1. A trader signs in. Email must be verified before the trader can arm.
+1. A trader signs up and verifies their email before they can sign in. The email holds a 6-digit code that lasts 1 hour and stops working after 5 wrong tries. The trader can ask for a new code, and only the newest code works.
 2. The trader sets personal rules.
 3. The trader arms the session. The rules freeze.
 4. The service watches the account in the background. The website does not need to stay open.
@@ -75,7 +75,7 @@ Position size means a cap on how much money is at stake in an open position, inc
 ## What the first product must include as SaaS
 
 - Sign up and sign in
-- Email verification before a trader can arm
+- Email verification with a 6-digit code before a trader can sign in, with a way to send a new code
 - Customer account
 - Company admin account
 - Multiple roles. One role may only cancel auto-close, and nothing else
@@ -171,6 +171,8 @@ The backend also uses Python 3.13, uv, SQLAlchemy, Alembic, and pytest. The webs
 
 Change the database schema with Alembic migrations, so tables and columns can be upgraded without rebuilding the data layer from scratch.
 
+Send email through Resend, from a domain the company owns. Until that domain exists, the backend keeps email in memory instead of sending it. Tests never send real email.
+
 The first local backend may store data in SQLite through SQLAlchemy, because this founder computer does not yet have Postgres. The hosted product should move that same data layer to Postgres. The website stack, host, and watcher process are still open.
 
 Design the backend so a later broker, country, or instrument can be added without rewriting the core loop. Keep records of arms, trips, cancels, closes, and the trader's fills so later stats and the trade calendar can read them.
@@ -206,6 +208,7 @@ The later product should be able to keep watching if a server restarts, and it s
 ## Open decisions
 
 - Public product name
+- Which domain sends email, chosen with the public name
 - Website stack, host, and watcher process
 - Price
 - The 2 or 3 design-partner traders
