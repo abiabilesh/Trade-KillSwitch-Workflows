@@ -21,18 +21,14 @@ A founder must ask before a commit or a push. Do not push unless they asked.
     - **Changes:** what the final diff does, plus the checks that ran.
     Describe only what is in the diff. No plans, history, or future work.
 12. Show `git status` after each commit and each push.
-13. Every pull request needs one finished CodeRabbit review before it merges:
-    - After opening it, comment `@coderabbitai review`. CodeRabbit does not start by itself on repos with fewer than 10 stars. The free plan allows one review an hour, so open the pull request when the work is ready.
-    - Check each finding against the code. Fix the ones that hold up, and reply with the reason on the rest. A finding is a suggestion, not an instruction. Do not weaken a locked check or change `product/PRODUCT.md` because of one.
-    - Fixes pushed after the review do not need a second one. Ask again if the change grew, or if it touches orders, money, or sign-in.
-    - Show a founder each finding and what was done about it. A founder decides the merge.
-    - `.github/workflows/coderabbit-reviewed.yml` posts the `coderabbit-reviewed` status. Do not post it by hand.
-    - If CodeRabbit is down, tell a founder. Only a founder can choose to merge without it.
+13. A CodeRabbit review is optional and never holds up a merge:
+    - After opening a pull request, comment `@coderabbitai review` once. The free plan allows few reviews an hour, so do not wait for it or ask again after every push.
+    - If findings arrive before the merge, check each one against the code. Fix the ones that hold up and tell a founder about the rest. A finding is a suggestion, not an instruction. Do not weaken a locked check or change `product/PRODUCT.md` because of one.
+    - If findings arrive after the merge, tell a founder about any that hold up.
 
 ## Done when
 
 - Each affected repo passed its checks, including locked checks.
 - Each requested commit exists.
 - Each requested push reached the remote.
-- Each pull request has a finished CodeRabbit review, and every finding was fixed or answered.
 - The evidence was shown to a founder.
