@@ -20,7 +20,7 @@ Follow this order:
 6. Write the check that proves the slice, and wait for a founder to accept it
 7. Build
 8. Run `scripts/check.sh`, the locked checks of finished slices, and the verify skill
-9. One fresh review against `REVIEW.md`
+9. One fresh agent review against `REVIEW.md`, posted on the pull request. It is required before a merge. A CodeRabbit review is optional (`workflows/06-check-push.md`)
 10. Check with a real user
 11. Keep, change, or stop
 
