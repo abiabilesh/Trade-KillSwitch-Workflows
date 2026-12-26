@@ -75,7 +75,7 @@ Position size means a cap on how much money is at stake in an open position, inc
 ## What the first product must include as SaaS
 
 - Sign up and sign in
-- Email verification with a 6-digit code before a trader can sign in, with a way to send a new code
+- Email verification with a 6-digit code before a trader can sign in, with a way to send a new code. The same email holds a link that sets a password and verifies the email, for when the code does not work
 - Forgot password: one email with a 6-digit code and a link. The code lasts 15 minutes and stops after 5 wrong tries. The link lasts 1 hour, and wrong tries do not stop it. Using either one ends both. A reset signs the trader out on every device and emails them that the password changed. A reset also verifies a pending email, because the code or link proves the trader owns the inbox
 - The limits under Sign-in protection
 - Customer account
@@ -101,15 +101,15 @@ Limits on the account:
 
 What keeps those limits from being used against the trader:
 
-- **Reset link.** The reset email also holds a long secret link. It lasts as long as the hourly email limit, so when no new email can be sent, the newest link still works.
+- **Secret link.** Every sign-up and reset email also holds a long secret link that sets a new password and verifies the email. It lasts as long as the hourly email limit, so when no new email can be sent, the newest link still works.
 - **Known devices.** A browser that signed in within the last 90 days has 10 tries of its own, so a stranger's wrong passwords do not pause it. A password reset forgets every browser except the one that did the reset.
-- **Limit per visitor.** One internet address gets fewer tries on an account than the account allows: 5 wrong passwords in 15 minutes, 4 code guesses in 15 minutes, and 4 code emails an hour. Across all accounts, one address gets 100 sign-ins and 100 code guesses in 15 minutes, and 30 code emails an hour. A known browser is not held to the sign-in limit per visitor.
+- **Limit per visitor.** One internet address gets fewer tries on an account than the account allows: 5 wrong passwords in 15 minutes, 4 code guesses an hour, 3 sign-up code emails an hour, and 3 reset emails an hour. Across all accounts, one address gets 100 sign-ins in 15 minutes, 100 code guesses an hour, 30 sign-up code emails an hour, and 30 reset emails an hour. A known browser is not held to the sign-in limit per visitor.
 
 An email that fails to send is saved and sent again with the same code and link, until it is no longer true.
 
 Two-factor sign-in is decided but comes later. It must be in place before real customers join, because a stolen password could reach an account that closes real positions.
 
-The website needs a `/reset-password` page that reads the secret after `#token=` in the link. It must send cookies with sign-in and reset requests, or no browser becomes known.
+The website needs a `/reset-password` page that reads the secret after `#token=` in the link. It must send cookies with sign-in and reset requests, or no browser becomes known. For that, the website and the server must share one domain, such as `app.example.com` and `api.example.com`.
 
 ## Success
 
