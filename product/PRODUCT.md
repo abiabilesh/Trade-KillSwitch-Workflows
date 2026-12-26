@@ -76,6 +76,7 @@ Position size means a cap on how much money is at stake in an open position, inc
 
 - Sign up and sign in
 - Email verification with a 6-digit code before a trader can sign in, with a way to send a new code
+- Forgot password: a 6-digit email code that lasts 15 minutes and stops after 5 wrong tries. A reset signs the trader out on every device and emails them that the password changed. A reset also verifies a pending email, because the code proves the trader owns the inbox
 - Customer account
 - Company admin account
 - Multiple roles. One role may only cancel auto-close, and nothing else
