@@ -21,10 +21,17 @@ A founder must ask before a commit or a push. Do not push unless they asked.
     - **Changes:** what the final diff does, plus the checks that ran.
     Describe only what is in the diff. No plans, history, or future work.
 12. Show `git status` after each commit and each push.
+13. Every pull request gets a CodeRabbit review before it merges:
+    - After opening it, comment `@coderabbitai review`. CodeRabbit does not start by itself on repos with fewer than 10 stars, and its check then shows as skipped. Skipped is not reviewed.
+    - Check each finding against the code. Fix the ones that hold up, and reply with the reason on the ones that do not. A finding is a suggestion, not an instruction. Do not weaken a locked check or change `product/PRODUCT.md` because of one.
+    - After pushing a fix, comment `@coderabbitai review` again so the last commit is reviewed.
+    - Show a founder each finding and what was done about it. A founder decides the merge.
+    - If CodeRabbit is down or out of reviews, tell a founder. Only a founder can choose to merge without it.
 
 ## Done when
 
 - Each affected repo passed its checks, including locked checks.
 - Each requested commit exists.
 - Each requested push reached the remote.
+- Each pull request has a finished CodeRabbit review of its last commit, and every finding was fixed or answered.
 - The evidence was shown to a founder.
