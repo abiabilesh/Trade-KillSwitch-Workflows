@@ -76,7 +76,8 @@ Position size means a cap on how much money is at stake in an open position, inc
 
 - Sign up and sign in
 - Email verification with a 6-digit code before a trader can sign in, with a way to send a new code
-- Forgot password: a 6-digit email code that lasts 15 minutes and stops after 5 wrong tries. A reset signs the trader out on every device and emails them that the password changed. A reset also verifies a pending email, because the code proves the trader owns the inbox
+- Forgot password: one email with a 6-digit code and a link. The code lasts 15 minutes and stops after 5 wrong tries. The link lasts 1 hour, and wrong tries do not stop it. Using either one ends both. A reset signs the trader out on every device and emails them that the password changed. A reset also verifies a pending email, because the code or link proves the trader owns the inbox
+- The limits under Sign-in protection
 - Customer account
 - Company admin account
 - Multiple roles. One role may only cancel auto-close, and nothing else
@@ -88,6 +89,27 @@ Position size means a cap on how much money is at stake in an open position, inc
 - A website that works on a computer and a phone
 
 Billing can be built in test mode during the practice phase. Charging real cards waits on legal review.
+
+## Sign-in protection
+
+A stranger who knows only a trader's email must not get in, flood the inbox, or lock the trader out.
+
+Limits on the account:
+
+- At most 5 code emails an hour, counting sign-up, new codes, and forgot password together.
+- 10 wrong passwords in 15 minutes pause sign-in for 15 minutes, and the trader is emailed. A password reset lifts the pause. Devices that are already signed in keep working.
+
+What keeps those limits from being used against the trader:
+
+- **Reset link.** The reset email also holds a long secret link. It lasts as long as the hourly email limit, so when no new email can be sent, the newest link still works.
+- **Known devices.** A browser that signed in within the last 90 days has 10 tries of its own, so a stranger's wrong passwords do not pause it. A password reset forgets every browser except the one that did the reset.
+- **Limit per visitor.** One internet address gets fewer tries on an account than the account allows: 5 wrong passwords in 15 minutes, 4 code guesses in 15 minutes, and 4 code emails an hour. Across all accounts, one address gets 100 sign-ins and 100 code guesses in 15 minutes, and 30 code emails an hour. A known browser is not held to the sign-in limit per visitor.
+
+An email that fails to send is saved and sent again with the same code and link, until it is no longer true.
+
+Two-factor sign-in is decided but comes later. It must be in place before real customers join, because a stolen password could reach an account that closes real positions.
+
+The website needs a `/reset-password` page that reads the secret after `#token=` in the link. It must send cookies with sign-in and reset requests, or no browser becomes known.
 
 ## Success
 
@@ -210,13 +232,14 @@ The later product should be able to keep watching if a server restarts, and it s
 
 - Public product name
 - Which domain sends email, chosen with the public name
-- Website stack, host, and watcher process
+- Website stack, host, and watcher process. The host must pass on each visitor's real internet address, or the limit per visitor stays off or counts all visitors as one
 - Price
 - The 2 or 3 design-partner traders
 - Trader consent before the cancel-auto-close role undoes protection
 - Exact list of roles beyond the cancel-auto-close role
 - Whether Google and Apple sign-in wait until after the core loop
 - Whether admin sign-in needs a second factor before outside traders
+- Which second factor traders use: a code from an app, a passkey, or both
 - Whether phone-text sign-in stays out of the first product
 - Exact behavior of each of the five rules
 - Which brokers come after Webull
